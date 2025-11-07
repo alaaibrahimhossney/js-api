@@ -2,7 +2,6 @@ const searchInput = document.getElementById("searchInput");
 const weatherContainer = document.getElementById("weatherContainer");
 const cityTitle = document.getElementById("cityTitle");
 
-// ✅ الدالة الأساسية لجلب الطقس
 async function getWeather(city = "Cairo") {
   const apiKey = "77d1d44ecfa54cbfb9e185844250711"; 
   const url = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${city}&days=3`;
@@ -10,7 +9,6 @@ async function getWeather(city = "Cairo") {
   try {
     const response = await fetch(url);
 
-    // ✅ لو المدينة غلط
     if (!response.ok) {
       weatherContainer.innerHTML = `<p class="text-center text-danger mt-4">City not found! Please try again.</p>`;
       cityTitle.textContent = "";
@@ -26,19 +24,15 @@ async function getWeather(city = "Cairo") {
   }
 }
 
-// ✅ دالة عرض البيانات
 function displayWeather(data) {
   const days = data.forecast.forecastday;
   const locationName = data.location.name;
 
-  // عرض اسم المدينة والتاريخ
   const todayDate = new Date().toDateString();
   cityTitle.innerHTML = `Weather in <span class="text-info">${locationName}</span> – ${todayDate}`;
 
-  // تنظيف الكروت القديمة
   weatherContainer.innerHTML = "";
 
-  // عرض كروت الأيام
   days.forEach(day => {
     const date = new Date(day.date);
     const dayName = date.toLocaleDateString("en-US", { weekday: "long" });
@@ -56,7 +50,6 @@ function displayWeather(data) {
   });
 }
 
-// ✅ عند الكتابة في الـ input
 searchInput.addEventListener("keyup", () => {
   const city = searchInput.value.trim();
   if (city.length > 2) {
@@ -64,7 +57,6 @@ searchInput.addEventListener("keyup", () => {
   }
 });
 
-// ✅ محاولة تحديد موقع المستخدم تلقائيًا
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
     (position) => {
@@ -72,7 +64,7 @@ if (navigator.geolocation) {
       getWeather(`${latitude},${longitude}`);
     },
     () => {
-      // لو المستخدم رفض تحديد الموقع
+     
       getWeather();
     }
   );
