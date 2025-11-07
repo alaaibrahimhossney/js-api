@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Weather Icon (Font Awesome) -->
+  <script src="https://kit.fontawesome.com/a2b9b3dfb8.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar py-3">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-2">
+  <img src="images/logo@2x.png" alt="logo" class="logo-img">
+  <span class="fw-bold fs-4 text-white">Weather</span>
+</div>
+
+
+    <ul class="nav gap-3 d-none d-md-flex">
+      <li class="nav-item"><a href="#" class="nav-link active text-info">Home</a></li>
+      <li class="nav-item"><a href="#" class="nav-link text-light">News</a></li>
+      <li class="nav-item"><a href="#" class="nav-link text-light">Live cameras</a></li>
+      <li class="nav-item"><a href="#" class="nav-link text-light">Photos</a></li>
+      <li class="nav-item"><a href="#" class="nav-link text-light">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+  <div class="container py-5">
+    <h2 class="text-center mb-4 d-flex align-items-center justify-content-center gap-2">
+      <i class="fa-solid fa-cloud-sun fa-lg text-info"></i>
+      Weather Forecast
+    </h2>
+
+    <!-- 🏙️ Search Box -->
+    <div class="mb-4 text-center">
+      <input id="searchInput" type="text" class="form-control w-50 mx-auto" placeholder="Enter City Name...">
+    </div>
+
+    <!-- 🏙️ City Title -->
+    <h4 id="cityTitle" class="text-center mb-4"></h4>
+
+    <!-- 🌤️ Weather Cards -->
+    <div class="row g-3 justify-content-center" id="weatherContainer">
+      <!-- Cards will be injected by JS dynamically -->
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
